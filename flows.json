@@ -1,0 +1,262 @@
+[
+    {
+        "id": "250ea2717ac58531",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "c01f89b7787b6612",
+        "type": "ui_group",
+        "name": "Humidity Monitor",
+        "tab": "e74d66e44b41e401",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "e74d66e44b41e401",
+        "type": "ui_tab",
+        "name": "Environmental Dashboard",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "3818cef60864f993",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-light",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#0094CE",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#097479",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "customTheme": {
+                "name": "Untitled Theme 1",
+                "default": "#4B7930",
+                "baseColor": "#4B7930",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#0094CE",
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-backgroundColor": {
+                    "value": "#fafafa",
+                    "edited": false
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-textColor": {
+                    "value": "#1bbfff",
+                    "edited": false
+                },
+                "group-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "widget-textColor": {
+                    "value": "#111111",
+                    "edited": false
+                },
+                "widget-backgroundColor": {
+                    "value": "#0094ce",
+                    "edited": false
+                },
+                "widget-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "base-font": {
+                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "light"
+            }
+        },
+        "site": {
+            "name": "Node-RED Dashboard",
+            "hideToolbar": "false",
+            "allowSwipe": "false",
+            "lockMenu": "false",
+            "allowTempTheme": "true",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "0c5c81991ea43c76",
+        "type": "inject",
+        "z": "250ea2717ac58531",
+        "name": "SW",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "5",
+        "topic": "",
+        "payload": "",
+        "payloadType": "num",
+        "x": 70,
+        "y": 60,
+        "wires": [
+            [
+                "fb2882ac765212d9"
+            ]
+        ]
+    },
+    {
+        "id": "fb2882ac765212d9",
+        "type": "function",
+        "z": "250ea2717ac58531",
+        "name": "Humidity Status ",
+        "func": "let h = Number(msg.payload);\nlet status = (h < 40) ? \"Dry\" : (h < 70) ? \"Comfortable\" : \"Humid\";\nreturn [{ payload: h }, { payload: status }];",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 300,
+        "y": 60,
+        "wires": [
+            [
+                "4871a603c43e4482",
+                "8eed361a81f1be5a",
+                "3d3b0333ad49dbbb"
+            ]
+        ]
+    },
+    {
+        "id": "4871a603c43e4482",
+        "type": "ui_chart",
+        "z": "250ea2717ac58531",
+        "name": "",
+        "group": "c01f89b7787b6612",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "label": "Chart",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "Humidity value",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "0",
+        "ymax": "100",
+        "removeOlder": 1,
+        "removeOlderPoints": "",
+        "removeOlderUnit": "3600",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 490,
+        "y": 60,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "8eed361a81f1be5a",
+        "type": "ui_text",
+        "z": "250ea2717ac58531",
+        "group": "c01f89b7787b6612",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Humidity Text",
+        "format": "{{msg.payload}}(status string)",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 520,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "3d3b0333ad49dbbb",
+        "type": "ui_template",
+        "z": "250ea2717ac58531",
+        "group": "",
+        "name": "Custom UI",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "format": "<div style=\"text-align:center;\">\n    <h2>Humidity Status</h2>\n    <div id=\"status-box\">Status: __</div>\n    <div id=\"value-box\">__ %</div>\n</div>\n\n<style>\n    h2 {\n        color: #00aaff;\n        font-family: Verdana;\n    }\n\n    #status-box,\n    #value-box {\n        font-size: 20px;\n        margin-top: 10px;\n    }\n</style>\n\n<script>\n    (function(scope){\n    scope.$watch('msg', function(msg){\n        if(!msg) return;\n        document.getElementById(\"value-box\").innerText = msg.payload + \" %\";\n        let status = (msg.payload < 40) ? \"Dry\" : (msg.payload < 70) ? \"Comfortable\" : \"Humid\";\n        document.getElementById(\"status-box\").innerText = \"Status: \" + status;\n    });\n})(scope);\n</script>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 510,
+        "y": 180,
+        "wires": [
+            []
+        ]
+    }
+]
